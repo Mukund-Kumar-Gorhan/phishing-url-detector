@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | URL Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Phish<span>Guard</span></h1>
+            <p>Heuristic-based Phishing Detection System</p>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <input type="text" id="urlInput" placeholder="Enter URL to analyze (e.g., https://secure-login.com)">
+                <button id="checkBtn">Analyze URL</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; Mukund 2023 Cybersecurity Exploits</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalHeader">
+                <h2 id="statusText">Analyzing...</h2>
+                <div class="risk-meter">
+                    <div id="riskBar" class="risk-bar"></div>
+                </div>
+                <p id="riskValue">Risk Level: 0%</p>
+            </div>
+            <div class="modal-body">
+                <h3>Security Report:</h3>
+                <p id="explanationText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
